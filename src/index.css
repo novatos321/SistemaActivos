@@ -1,0 +1,444 @@
+:root {
+  --primary: #06b6d4;
+  --primary-dark: #0891b2;
+  --dark: #0f172a;
+  --sidebar: #111827;
+  --bg: #f8fafc;
+  --text: #334155;
+  --white: #ffffff;
+  --navbar-height: 70px;
+  --sidebar-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* LOGIN */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f172a, #0891b2, #06b6d4);
+}
+
+.login-card {
+  width: 420px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 38px;
+  border-radius: 22px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+}
+
+.login-title {
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.login-subtitle {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* BOTONES */
+.btn-cyan {
+  background: var(--primary);
+  border: none;
+  color: white;
+  font-weight: 600;
+}
+
+.btn-cyan:hover {
+  background: var(--primary-dark);
+  color: white;
+}
+
+/* NAVBAR */
+.navbar-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  background: var(--dark);
+  color: white;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.navbar-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: white;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  width: var(--sidebar-width);
+  height: calc(100vh - var(--navbar-height));
+  background: var(--sidebar);
+  padding: 22px 16px;
+  overflow-y: auto;
+  z-index: 999;
+}
+
+.sidebar-title {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 10px 18px;
+  letter-spacing: 1px;
+}
+
+.sidebar a {
+  display: block;
+  color: #cbd5e1;
+  padding: 14px 18px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  border-left: 5px solid transparent;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.sidebar a:hover {
+  background: #0891b2;
+  color: white;
+}
+
+.sidebar a.active {
+  background: var(--primary);
+  color: white;
+  border-left: 5px solid white;
+}
+
+/* LAYOUT */
+.app-layout {
+  display: flex;
+}
+
+.content {
+  margin-left: var(--sidebar-width);
+  margin-top: var(--navbar-height);
+  padding: 30px;
+  width: calc(100vw - var(--sidebar-width));
+  height: calc(100vh - var(--navbar-height));
+  overflow-y: auto;
+  background: #f4f7fb;
+}
+
+/* TITULOS */
+.page-title {
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+/* CARDS */
+.card-dashboard,
+.table-card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.table-card {
+  overflow-x: auto;
+}
+
+/* DASHBOARD */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-badge {
+  background: #cffafe;
+  color: #0e7490;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.card-dashboard h6 {
+  color: #64748b;
+  margin-top: 14px;
+}
+
+.card-dashboard h2 {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  font-size: 24px;
+}
+
+.stat-icon.cyan {
+  background: #cffafe;
+}
+
+.stat-icon.green {
+  background: #d1fae5;
+}
+
+.stat-icon.orange {
+  background: #fef3c7;
+}
+
+.stat-icon.red {
+  background: #fee2e2;
+}
+
+/* TABLAS */
+.table {
+  width: 100%;
+  min-width: 1050px;
+  margin-bottom: 0;
+}
+
+.table th {
+  color: #0f172a;
+  font-size: 14px;
+  white-space: nowrap;
+  background: #f8fafc;
+}
+
+.table td {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table td:nth-child(3),
+.table td:nth-child(4) {
+  white-space: normal;
+  max-width: 320px;
+}
+
+.table td:last-child {
+  white-space: normal;
+  min-width: 220px;
+}
+
+.table .btn {
+  margin: 2px;
+}
+
+/* FORMULARIOS */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(6, 182, 212, 0.2);
+}
+
+/* QR */
+.qr-print {
+  max-width: 360px;
+}
+
+/* LOADER */
+.loader-box {
+  min-height: 250px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #0f172a;
+}
+
+/* RESUMEN */
+.summary-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.summary-list div {
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.quick-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.quick-actions a {
+  text-decoration: none;
+  background: #ecfeff;
+  color: #0e7490;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.quick-actions a:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* IMPRESIÓN QR */
+@media print {
+  body {
+    overflow: visible;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .qr-print,
+  .qr-print * {
+    visibility: visible;
+  }
+
+  .qr-print {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    box-shadow: none;
+  }
+
+  .no-print {
+    display: none;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  body {
+    overflow: auto;
+  }
+
+  .navbar-custom {
+    position: relative;
+    height: auto;
+    min-height: var(--navbar-height);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px 20px;
+  }
+
+  .navbar-title {
+    font-size: 20px;
+  }
+
+  .sidebar {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .content {
+    margin-left: 0;
+    margin-top: 0;
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
+    padding: 20px;
+  }
+
+  .app-layout {
+    display: block;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .login-card {
+    width: 92%;
+  }
+}
+/*==================================================
+TABLAS PROFESIONALES
+===================================================*/
+
+.table-responsive{
+
+    width:100%;
+
+    overflow-x:auto;
+
+}
+
+.table{
+
+    width:100%;
+
+    min-width:1100px;
+
+    margin-bottom:0;
+
+}
+
+.table th{
+
+    white-space:nowrap;
+
+    background:#f8fafc;
+
+}
+
+.table td{
+
+    vertical-align:middle;
+
+}
+
+.acciones-tabla{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:6px;
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+    min-width:240px;
+
+}
+
+.acciones-tabla .btn{
+
+    font-size:13px;
+
+}
+
+.table-card{
+
+    overflow:hidden;
+
+}
